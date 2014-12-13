@@ -3,16 +3,21 @@ Getting started with SilenceEngine is fairly easy, as easy as adding a few JAR f
 Once you have built it, you will have a directory structure similar to this.
 
 ```
- |----build
- |    |----classes
- |    |----dependency-cache
- |    |----libs              # Contains SilenceEngine.jar
- |    |----resources
- |    |----tmp
- |----gradle
- |----libs                   # Contains dependency jars
- |----src
- |    |----main
+├── build
+│   ├── classes
+│   ├── dependency-cache
+│   ├── libs
+│   │   └── SilenceEngine.jar # Required JAR file
+│   ├── resources
+│   └── tmp
+├── build.gradle
+├── gradle
+├── libs
+│   ├── disruptor.jar         # Required JAR file
+│   ├── lwjgl-natives.jar     # Required JAR file
+│   └── lwjgl.jar             # Required JAR file
+└── src
+    └── main
 ```
 
 First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine has it's own dependencies, so copy `lwjgl.jar`, `disruptor.jar` and `lwjgl-natives.jar` from the main `libs` directory. Here is the description of what each JAR file does.
