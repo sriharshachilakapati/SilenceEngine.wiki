@@ -1,0 +1,84 @@
+Getting started with SilenceEngine is fairly easy, as easy as adding a few JAR files to the classpath. This page explains you how to set-up SilenceEngine with your IDE. If you haven't built SilenceEngine till now, see [this page](https://github.com/sriharshachilakapati/SilenceEngine/wiki/Building-from-Source) for instructions on how to build the engine from the source.
+
+Once you have built it, you will have a directory structure similar to this.
+
+```
+ |----build
+ |    |----classes
+ |    |----dependency-cache
+ |    |----libs              # Contains SilenceEngine.jar
+ |    |----resources
+ |    |----tmp
+ |----gradle
+ |----libs                   # Contains dependency jars
+ |----src
+ |    |----main
+```
+
+First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine has it's own dependencies, so copy `lwjgl.jar`, `disruptor.jar` and `lwjgl-natives.jar` from the main `libs` directory. Here is the description of what each JAR file does.
+
+|JAR File|Description|
+|:------:|:----------|
+|`SilenceEngine.jar`|The main SilenceEngine JAR. This JAR contains the code for the SilenceEngine and also the NativesLoader, which loads the native files automatically for you|
+|`lwjgl.jar`|The LWJGL3 JAR file. LWJGL is a library that wraps OpenGL, OpenAL, OpenCL, and GLFW toolkits in Java. This is the main dependancy of SilenceEngine|
+|`lwjgl-natives.jar`|This JAR file contains packaged LWJGL natives. LWJGL requires some platform specific natives to run the bindings. This JAR contains them, waiting for the NativesLoader to do the magic of loading them|
+
+> Though the NativesLoader is turned on by default, you may want to disable it if you are going to distribute your game in the form of installer. In that case, running SilenceEngine with the `-DNativesLoader=false` JVM parameter disables the NativesLoader.
+>
+> You are warned though, that disabling the NativesLoader means that you have to manage the natives on your own, which is often a headache.
+
+##Eclipse IDE
+
+These are the steps to setup the project in Eclipse IDE. Follow these steps after creating a Java project.
+
+  - Create a new folder named `libs` besides the `src` folder of your project.
+  - Copy the above specified JAR files into the `libs` directory you just created.
+  - Now right click on the Project, and click on `Build Path` -> `Add external JARs` and select the JAR files you just copied into the `libs` directory.
+  - You are ready to code using SilenceEngine.
+
+##IntelliJ IDEA
+
+These are the steps to setup the project in IntelliJ IDEA. Follow these steps after creating a Java project.
+
+  - Create a new folder named `libs` besides the `src` folder of your project.
+  - Copy the above specified JAR files into the `libs` directory you just created.
+  - Now right click on the project, and click on `Open Module Settings`
+  - In the left side bar of the settings window, select `Libraries` and add the JAR files in the `libs` directory as compile time libraries.
+  - You are ready to code using SilenceEngine.
+
+#The Project Skeleton
+
+This section describes the Skeleton of the main class of your game. In SilenceEngine, every game must be sub-classed from the `Game` class in the `com.shc.silenceengine.core` package.
+
+```java
+public class MyGame extends Game
+{
+    // Initialize the resources
+    public void init() {}
+
+    // Update game logic
+    public void update(double delta) {}
+
+    // Render to screen
+    public void render(double delta, Batcher batcher) {}
+
+    // Handle window resize event
+    public void resize() {}
+
+    // Dispose the resources
+    public void dispose() {}
+ 
+    public static void main(String[] args)
+    {
+        new MyGame().start();
+    }
+}
+```
+
+This is the basic template that is going to form as the base of the awesome game you are going to make using this Engine. You may have noticed two arguments passed as `delta` and `batcher`. The `delta` is simply a fraction specifying the length of the previous update, in seconds. I'll not explain the `Batcher` right now, as that is a rather big topic to cover.
+
+So if you run this sample code, you can see the following on the screen:
+
+![First Window](http://puu.sh/dsXce/4c05e0685d.png)
+
+Congratulations, you have successfully created a window using SilenceEngine.
