@@ -23,9 +23,11 @@ First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine ha
 |`lwjgl.jar`|The LWJGL3 JAR file. LWJGL is a library that wraps OpenGL, OpenAL, OpenCL, and GLFW toolkits in Java. This is the main dependancy of SilenceEngine|
 |`lwjgl-natives.jar`|This JAR file contains packaged LWJGL natives. LWJGL requires some platform specific natives to run the bindings. This JAR contains them, waiting for the NativesLoader to do the magic of loading them|
 
+The `NativesLoader` is a class that makes the magic loading of LWJGL natives, thus making the setup extremely easy. This class creates a temp directory and extracts the natives upon the launch and when the game quits, it automatically cleans the temp directory and deletes the natives.
+
 > Though the NativesLoader is turned on by default, you may want to disable it if you are going to distribute your game in the form of installer. In that case, running SilenceEngine with the `-DNativesLoader=false` JVM parameter disables the NativesLoader.
->
-> You are warned though, that disabling the NativesLoader means that you have to manage the natives on your own, which is often a headache.
+
+You are warned though, that disabling the NativesLoader means that you have to manage the natives on your own, which is often a headache. It is recommended that you keep it enabled.
 
 ##Eclipse IDE
 
@@ -79,6 +81,6 @@ This is the basic template that is going to form as the base of the awesome game
 
 So if you run this sample code, you can see the following on the screen:
 
-![First Window](http://puu.sh/dsXce/4c05e0685d.png)
+![First Window](https://github.com/sriharshachilakapati/SilenceEngine/blob/master/wiki-screenshots/first-window.png)
 
 Congratulations, you have successfully created a window using SilenceEngine.
