@@ -53,6 +53,15 @@ These are the steps to setup the project in IntelliJ IDEA. Follow these steps af
   - In the left side bar of the settings window, select `Libraries` and add the JAR files in the `libs` directory as compile time libraries.
   - You are ready to code using SilenceEngine.
 
+##NetBeans IDE
+
+These are the steps to setup the project in NetBeans IDE. Follow these steps after creating a Java project.
+
+  - Create a new folder named `libs` besides the `src` folder of your project.
+  - Copy the above specified JAR files into the `libs` directory you just created.
+  - Now, right click on the `Libraries` directory inside your project and select `Add JAR/Folder` and select the `libs` folder you just created.
+  - You are now ready to code using SilenceEngine.
+
 #The Project Skeleton
 
 This section describes the Skeleton of the main class of your game. In SilenceEngine, every game must be sub-classed from the `Game` class in the `com.shc.silenceengine.core` package.
