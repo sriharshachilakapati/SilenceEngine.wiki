@@ -73,10 +73,10 @@ public class MyGame extends Game
     public void init() {}
 
     // Update game logic
-    public void update(double delta) {}
+    public void update(float delta) {}
 
     // Render to screen
-    public void render(double delta, Batcher batcher) {}
+    public void render(float delta, Batcher batcher) {}
 
     // Handle window resize event
     public void resize() {}
