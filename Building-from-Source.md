@@ -4,4 +4,4 @@ The first step is to download the whole project as a ZIP from [here](https://git
 
     gradle clean build
 
-That's it, the `SilenceEngine.jar` will be produced in `build/libs/` directory, go grab it. Also copy the `lwjgl.jar` `disruptor.jar` and `lwjgl-natives.jar` from the main `libs` directory because SilenceEngine relies on them.
+That's it, the `SilenceEngine.jar` will be produced in `build/libs/` directory, go grab it. Also copy the `lwjgl.jar` `disruptor.jar` `lwjgl-natives.jar` `jogg-0.0.7.jar` and `jorbis-0.0.17-2.jar` from the main `libs` directory because SilenceEngine relies on them.
