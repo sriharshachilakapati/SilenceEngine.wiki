@@ -27,6 +27,8 @@ First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine ha
 |`SilenceEngine.jar`|The main SilenceEngine JAR. This JAR contains the code for the SilenceEngine and also the NativesLoader, which loads the native files automatically for you|
 |`lwjgl.jar`|The LWJGL3 JAR file. LWJGL is a library that wraps OpenGL, OpenAL, OpenCL, and GLFW toolkits in Java. This is the main dependancy of SilenceEngine|
 |`lwjgl-natives.jar`|This JAR file contains packaged LWJGL natives. LWJGL requires some platform specific natives to run the bindings. This JAR contains them, waiting for the NativesLoader to do the magic of loading them|
+|`jorbis-0.0.17-2.jar`|This JAR file belongs to the JOrbis library used to decode Vorbis encoded OGG sound files|
+|`jogg-0.0.7.jar`|This JAR file belongs to the JOgg library used to parse OGG sound files|
 
 The `NativesLoader` is a class that makes the magic loading of LWJGL natives, thus making the setup extremely easy. This class creates a temp directory and extracts the natives upon the launch and when the game quits, it automatically cleans the temp directory and deletes the natives.
 
