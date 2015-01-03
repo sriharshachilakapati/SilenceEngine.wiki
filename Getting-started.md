@@ -66,7 +66,7 @@ These are the steps to setup the project in NetBeans IDE. Follow these steps aft
 
 ##Mac OS X fix
 
-Currently, on Mac OS X, you have to run LWJGL on the first thread to have the window open due to the nature of Cocoa implementation. Fortunately, the fix is so simple. Add `-XstartOnFirstThread` to the JVM arguments IDE.
+Currently, on Mac OS X, you have to run LWJGL on the first thread to have the window open due to the nature of Cocoa implementation. Fortunately, the fix is so simple. Just add `-XstartOnFirstThread` to the JVM arguments in your IDE.
 
 Currently, this is the only way to get it running on the Mac OS X. This JVM argument is impossible to do inside the code, but let's just hope that this will be fixed once LWJGL 3 comes out of alpha stage.
 
