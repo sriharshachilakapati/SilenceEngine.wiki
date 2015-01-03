@@ -64,6 +64,12 @@ These are the steps to setup the project in NetBeans IDE. Follow these steps aft
   - Now, right click on the `Libraries` directory inside your project and select `Add JAR/Folder` and select the `libs` folder you just created.
   - You are now ready to code using SilenceEngine.
 
+##Mac OS X fix
+
+Currently, on Mac OS X, you have to run LWJGL on the first thread to have the window open due to the nature of Cocoa implementation. Fortunately, the fix is so simple. Add `-XstartOnFirstThread` to the JVM arguments IDE.
+
+Currently, this is the only way to get it running on the Mac OS X. This JVM argument is impossible to do inside the code, but let's just hope that this will be fixed once LWJGL 3 comes out of alpha stage.
+
 #The Project Skeleton
 
 This section describes the Skeleton of the main class of your game. In SilenceEngine, every game must be sub-classed from the `Game` class in the `com.shc.silenceengine.core` package.
