@@ -2,10 +2,10 @@ Collision Detection is the process of determining whether two objects collide in
 
 ##2D Geometries, a.k.a., Polygons
 
-A `Polygon` is a 2D shape defined by using a set of 2D points known as vertices. SilenceEngine provides `Rectangle`, `Circle` and `Ellipse` as the default geometries because they are more common. If you want, you can create custom polygons by using the `Polygon` class directly. All these geometry classes reside in the `com.shc.silenceengine.geom2d` package.
+A `Polygon` is a 2D shape defined by using a set of 2D points known as vertices. SilenceEngine provides `Rectangle`, `Circle` and `Ellipse` as the default geometries because they are more common. If you want, you can create custom polygons by using the `Polygon` class directly. All these geometry classes reside in the `com.shc.silenceengine.math.geom2d` package.
 
 ```sh
--- com.shc.silenceengine.geom2d  # The 2D Geometry package
+-- com.shc.silenceengine.math.geom2d  # The 2D Geometry package
    |
    |-- Polygon.java    # The base class for 2D geometry
    |-- Rectangle.java  # A rectangle in 2D
@@ -17,10 +17,10 @@ To generalize the collision detection in 2D, we consider the `Polygon` class for
 
 ##3D Geometries, a.k.a., Polyhedrons
 
-A `Polyhedron` is the  3D counterpart of the polygon, i.e., a polygon with 3D points known as vertices. Unlike polygons, polyhedrons in SilenceEngine are minimal Meshes, and the vertices are defined in the order that they create triangle strips. SilenceEngine provides the most common Polyhedrons `Cuboid` and `Sphere` for you. All these 3D geometry classes reside in the `com.shc.silenceengine.geom3d` package.
+A `Polyhedron` is the  3D counterpart of the polygon, i.e., a polygon with 3D points known as vertices. Unlike polygons, polyhedrons in SilenceEngine are minimal Meshes, and the vertices are defined in the order that they create triangle strips. SilenceEngine provides the most common Polyhedrons `Cuboid` and `Sphere` for you. All these 3D geometry classes reside in the `com.shc.silenceengine.math.geom3d` package.
 
 ```sh
--- com.shc.silenceengine.geom3d  # The 3D Geometry package
+-- com.shc.silenceengine.math.geom3d  # The 3D Geometry package
    |
    |-- Polyhedron.java  # The base class for all 3D geometries
    |-- Cuboid.java      # A Cuboid that inherits Polyhedron
