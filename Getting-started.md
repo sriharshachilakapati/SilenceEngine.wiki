@@ -19,7 +19,7 @@ Once you have built it, you will have a directory structure similar to this.
     └── main
 ```
 
-First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine has it's own dependencies, so copy `lwjgl.jar`, `disruptor.jar` and `lwjgl-natives.jar` from the main `libs` directory. Here is the description of what each JAR file does.
+First copy the `SilenceEngine.jar` from `build/libs` directory. SilenceEngine has it's own dependencies, so copy `lwjgl.jar`, `lwjgl-natives.jar`, `jorbis-0.0.17-2.jar` and `jogg-0.0.7.jar` from the main `libs` directory. Here is the description of what each JAR file does.
 
 |JAR File|Description|
 |:------:|:----------|
