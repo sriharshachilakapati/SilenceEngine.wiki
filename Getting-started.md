@@ -13,7 +13,6 @@ Once you have built it, you will have a directory structure similar to this.
 ├── build.gradle
 ├── gradle
 ├── libs
-│   ├── disruptor.jar         # Required JAR file
 │   ├── lwjgl-natives.jar     # Required JAR file
 │   └── lwjgl.jar             # Required JAR file
 └── src
