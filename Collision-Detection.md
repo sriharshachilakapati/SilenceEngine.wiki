@@ -93,7 +93,7 @@ That is all there is to the narrow phase. If you do not want the response to be 
 
 ##Broad Phase
 
-The Broad phase is an algorithm used to reduce the number of collision checks. In the world, there are a lot of broad phase implementations, both in 2D and 3D, so normally, it is not possible to fix to only one implementation. And hence, SilenceEngine provides implementations of the most widely used algorithms, namely `Grids`, `QuadTree`s, and `DynamicAABBTree`s. Since the aim of this tutorial is not to teach how they work, but rather to teach you how to use them, I have implemented `SceneCollider`s for each Broad phase implementation.
+The Broad phase is an algorithm used to reduce the number of collision checks. In the world, there are a lot of broad phase implementations, both in 2D and 3D, so normally, it is not possible to fix to only one implementation. And hence, SilenceEngine provides implementations of the most widely used algorithms, namely `Grids`, `QuadTree`s, and `DynamicAABBTree`s. Since the aim of this tutorial is not to teach how they work, but rather to teach you how to use them, I have implemented `SceneCollider`s that make use of these Broad phase resolvers.
 
 ##Using the SceneColliders
 
@@ -102,13 +102,11 @@ A `SceneCollider` is an object that takes care of the collision detection betwee
 ```sh
 -- com.shc.silenceengine.collision.colliders
    |
-   |-- GridSceneCollider.java       # Works by dividing the scene into a 2D grid
-   |-- QuadTreeSceneCollider.java   # Works by dividing the scene into a quadrant system
-   |-- DynamicSceneCollider2D.java  # Works by creating an AABB Tree for 2D Entities
-   \-- DynamicSceneCollider3D.java  # Works by creating an AABB Tree for 3D Entities
+   |-- SceneCollider2D.java  # Works for 2D entities
+   |-- SceneCollider3D.java  # Works for 3D entities
 ```
 
-Though every collider has it's advantages and disadvantages, my preference is DynamicSceneColliders, they are more faster than others and will work for any type of the game in general. But you do have your choice! After creating an instance, you have to register the collisions between entities like this.
+You simply create an instance of a collider and pass it the BroadPhase that you want to use to resolve the collisions. Then once you had your instance and you have set the scene to check collisions on, you have to register the entity pairs that should be checked for collisions.
 
 ```java
 collider.register(Player.class, Enemy.class);
