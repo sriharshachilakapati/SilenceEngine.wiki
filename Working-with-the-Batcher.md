@@ -16,6 +16,7 @@ public enum Primitive
     TRIANGLES      (GL_TRIANGLES),
     TRIANGLE_FAN   (GL_TRIANGLE_FAN),
     TRIANGLE_STRIP (GL_TRIANGLE_STRIP);
+}
 ```
 
 As you can see, those are the primitives you can render using the Batcher. This wiki is not going to explain all those primitives and what each one does, this page is only here for the explanation of the batcher.
