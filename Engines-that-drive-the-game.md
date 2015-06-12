@@ -42,7 +42,7 @@ public void start()
     double end   = TimeUtils.currentSeconds();
     double elapsed = end - start;
 
-    while (game.isRunning())
+    while (isRunning())
     {
         start = TimeUtils.currentSeconds();
 
