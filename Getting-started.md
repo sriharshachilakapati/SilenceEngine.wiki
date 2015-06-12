@@ -14,7 +14,9 @@ Once you have built it, you will have a directory structure similar to this.
 ├── gradle
 ├── libs
 │   ├── lwjgl-natives.jar     # Required JAR file
-│   └── lwjgl.jar             # Required JAR file
+│   ├── lwjgl.jar             # Required JAR file
+|   ├── jorbis-0.0.17-2.jar   # Required for playing OGG audio
+|   └── jogg-0.0.7.jar        # Required for playing OGG audio
 └── src
     └── main
 ```
