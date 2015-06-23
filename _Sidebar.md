@@ -31,6 +31,7 @@
   - [[Writing custom SoundReaders]]
 - **The Scenes and Entities**
   - [[Scene2D and Entity2D]]
+  - [[Loading and Rendering Tiled maps]]
   - [[Scene3D and Entity3D]]
   - [[Lighting in Scene3D]]
   - [[Collision Detection]]
