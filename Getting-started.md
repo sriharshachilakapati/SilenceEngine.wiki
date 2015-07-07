@@ -60,15 +60,15 @@ These are the steps to setup the project in IntelliJ IDEA. Follow these steps af
 >
 >     ```xml
 >     <library name="SilenceEngine">
->     <CLASSES>
->         <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
->         <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
->     </CLASSES>
->     <JAVADOC />
->     <NATIVE>
->         <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
->     </NATIVE>
->     <SOURCES />
+>         <CLASSES>
+>             <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
+>             <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
+>         </CLASSES>
+>         <JAVADOC />
+>         <NATIVE>
+>             <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
+>         </NATIVE>
+>         <SOURCES />
 >     </library>
 >     ```
 >
@@ -76,14 +76,14 @@ These are the steps to setup the project in IntelliJ IDEA. Follow these steps af
 >
 >     ```xml
 >     <library name="SilenceEngine">
->     <CLASSES>
->         <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
->         <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
->         <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
->     </CLASSES>
->     <JAVADOC />
->     <NATIVE />
->     <SOURCES />
+>         <CLASSES>
+>             <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
+>             <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
+>             <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
+>         </CLASSES>
+>         <JAVADOC />
+>         <NATIVE />
+>         <SOURCES />
 >     </library>
 >     ```
 >
