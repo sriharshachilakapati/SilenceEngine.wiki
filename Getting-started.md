@@ -52,6 +52,45 @@ These are the steps to setup the project in IntelliJ IDEA. Follow these steps af
   - In the left side bar of the settings window, select `Libraries` and add the JAR files in the `libs` directory as compile time libraries.
   - You are ready to code using SilenceEngine.
 
+> If you are using the Ultimate Edition, you are not done yet. You have edit the generated project files a bit. Here are the steps for how to edit the project file. These steps are not required if you are using the Community Edition.
+>
+>  - Close your IDE first. Otherwise that will overwrite the changes you will be making to your project files.
+>  - Open up either `YourProject.ipr` or `.idea/libraries/SilenceEngine.xml` into your text editor of choice.
+>  - Scroll down until you see the `<library>` tag saying `<library name="SilenceEngine">`. The default code will look like this.
+>
+>     ```xml
+>     <library name="SilenceEngine">
+>     <CLASSES>
+>         <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
+>         <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
+>     </CLASSES>
+>     <JAVADOC />
+>     <NATIVE>
+>         <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
+>     </NATIVE>
+>     <SOURCES />
+>     </library>
+>     ```
+>
+>  - Move the line under the `NATIVE` tag into the `CLASSES` tag. Now that should look like this.
+>
+>     ```xml
+>     <library name="SilenceEngine">
+>     <CLASSES>
+>         <root url="jar://$PROJECT_DIR$/libs/lwjgl.jar!/" />
+>         <root url="jar://$PROJECT_DIR$/libs/SilenceEngine.jar!/" />
+>         <root url="jar://$PROJECT_DIR$/libs/lwjgl-natives.jar!/" />
+>     </CLASSES>
+>     <JAVADOC />
+>     <NATIVE />
+>     <SOURCES />
+>     </library>
+>     ```
+>
+>  - Now you should be ready to run SilenceEngine.
+>
+> This is necessary because IntelliJ Ultimate adds the `lwjgl-natives` jar to the `java.library.path` instead of the classpath as the NativesLoader expects, causing a SilenceException saying that it cannot find lwjgl native files. This problem persists even if you have disabled the NativesLoader, as LWJGL cannot find it's natives from the JAR.
+
 ##NetBeans IDE
 
 These are the steps to setup the project in NetBeans IDE. Follow these steps after creating a Java project.
