@@ -60,3 +60,26 @@ Keyboard.registerTextListener(this::textListener);
 ```
 
 You might be wondering why there is an array of characters when there is a single code point, that is because some asian languages have multiple characters in Java for a single unicode code point. The mods are nothing but a bitfield containing all the modifier keys.
+
+## Controlling the input poll rate
+
+The input poll rate can be controlled by setting the `auto-poll` property of the input engine to false, and then using a timer to poll it from time to time. So if you want to run the keyboard input at only 30 times per second while the game runs at it's own time frame, you can do this.
+
+```java
+SilenceEngine.input.setAutoPoll(false);
+
+GameTimer pollTimer = new GameTimer(1/30f, TimeUtils.Unit.SECONDS);
+pollTimer.setCallback(() ->
+{
+    // End the previous frame, and start a new frame
+    SilenceEngine.input.endFrame();
+    SilenceEngine.input.startFrame();
+
+    // Start the timer if still not in auto poll mode
+    if (!SilenceEngine.input.isAutoPoll())
+        pollTimer.start();
+});
+pollTimer.start();
+```
+
+This allows you to only let the input time frame for a specific amount of time. However, you are warned that the already polled data is present, and the calls to the retrieve methods returns the previously polled value until polled again. This is particularly useful if you want to set the time for a clicked event.
