@@ -15,6 +15,7 @@
   - [[Mouse Input]]
   - [[Controller Input]]
 - **Rendering Graphics**
+  - [[Using Cameras]]
   - [[Textures and Animations]]
   - [[Sprites & the SpriteBatch]]
   - [[The Graphics2D class]]
