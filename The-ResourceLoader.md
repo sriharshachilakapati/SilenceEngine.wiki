@@ -43,3 +43,35 @@ ResourceLoader.setHelper(MyResource.class, MyResource::loadHelper);
 ```
 
 Simple isn't it? The only requirement is that your resource should implement the IResource interface, and implement a dispose method. Then you need to register that method to be called when resulting resource is of type MyResource.
+
+## Asynchronous Loading
+
+It is possible to load resources without blocking the thread, so you can continue loading the resources while game is in progress. To start loading asynchronously use the `startLoading(boolean)` method.
+
+```java
+// Start loading asynchronously.
+loader.startLoading(true);
+```
+
+If the above parameter is false, then the resource loader takes the rendering of the progress into it's own hands and blocks the main thread. However, while using this method, the loader doesn't say that loading is complete even when it is actually completed, as the smoothed progress value gets increased only when you render the progress bar.
+
+```java
+if (!loader.isDone())
+    loader.renderLoadingScreen();
+else
+    // Loading is complete, get your resources here
+```
+
+The issue here is the `isDone` method returns true when the smoothed progress reaches 100 while the progress is calculated in the renderLoadingScreen() method. If you don't want to show the render screen and load in the background, set a new render callback that does nothing.
+
+```java
+loader.setProgressRenderCallback((info, percentage) -> {});
+loader.startLoading(true);
+
+if (!loader.isDone())
+    loader.renderLoadingScreen();
+else
+    // Loading is complete, get your resources here.
+```
+
+This way, you can have the loader to render nothing, but keep it loading the resources in the background. This method is useful if you want to load next chunk in the background while the player is approaching it.
