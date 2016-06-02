@@ -2,9 +2,9 @@
 
 - [[Home]]
 - **Introduction**
-  - [[Common concepts and Terminology]]
   - [[Creating a new Project]]
   - [[Building from Source]]
+  - [[Common concepts and Terminology]]
 - **The Basics**
   - [[Structure of the Game]]
   - [[Handling the Display]]
