@@ -11,6 +11,7 @@
   - [[A Game's Life cycle]]
   - [[Separating Game states]]
   - [[Using the ResourceLoader]]
+  - [[Reading files from IODevice]]
 - **Getting Input**
   - [[Keyboard Input]]
   - [[Mouse Input]]
