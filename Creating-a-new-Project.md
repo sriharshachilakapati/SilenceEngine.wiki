@@ -1,6 +1,6 @@
 Due to the cross platform nature of SilenceEngine and it's goal to compile to multiple platforms from a single code base, setting up a project is a bit difficult and involves writing build scripts for each launcher modules.
 
-![Project Creator](/screenshots/project_creator.png)
+![Project Creator](screenshots/project_creator.png)
 
 To make the process easier, SilenceEngine provides a project creator utility, which takes configuration options from you, and creates a project in just a few steps. Before you can proceed, there are some system requirements to be satisfied.
 
