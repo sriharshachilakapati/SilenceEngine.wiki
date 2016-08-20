@@ -5,7 +5,7 @@ Due to the cross platform nature of SilenceEngine and it's goal to compile to mu
 To make the process easier, SilenceEngine provides a project creator utility, which takes configuration options from you, and creates a project in just a few steps. Before you can proceed, there are some system requirements to be satisfied.
 
   - Java Development Kit 8 and above (preferrably Oracle JDK).
-  - The latest [Gradle](http://gradle.org/gradle-download/) build system. You are going to use it to compile your game.
+  - The [Gradle 2.13](http://gradle.org/gradle-download/) build system. You are going to use it to compile your game.
   - 4 GB of RAM (recommended as GWT is RAM hungry compiler, but 1GB works too).
   - OpenGL 3.2 capable graphics card (should support Core profile OpenGL).
   - Latest Android SDK with API level 22 or greater.
