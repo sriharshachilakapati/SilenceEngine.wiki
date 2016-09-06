@@ -18,7 +18,7 @@ The game loop is the stage which happens while the user is playing the game. It 
 
 Once the user decides to close the game, the game loop ends, and the dispose routine is called. This is where you write your clean up code and dispose any resources.
 
-## Game code skeleton
+## Game class skeleton
 
 These events reach the game via the methods that you override from the `Game` class. The following shows the code example of all the methods.
 
@@ -62,11 +62,12 @@ public class MyGame extends Game
 A game in SilenceEngine is in development mode by default, which means additional checks will be performed on the data that you pass to the GPU or the sound card. Once you are sure that there are no bugs in these areas, you can disable these checks which will give you a performance boost just before release.
 
 ~~~java
-static {
+static
+{
     Game.DEVELOPMENT = false;
 }
 ~~~
 
 Just place that block in your game class and this will disable these tests. This will disable checking for GL and AL errors on each and every native call, and increases performance.
 
-You can now jump into your game, or continue reading [[Separating Game States]] page.
+You can now jump into your game, or continue reading [[Separating Game states]] page.
