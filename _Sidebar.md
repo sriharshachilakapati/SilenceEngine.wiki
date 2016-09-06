@@ -10,8 +10,8 @@
   - [[Handling the Display]]
   - [[A Game's Life cycle]]
   - [[Separating Game states]]
-  - [[Using the ResourceLoader]]
   - [[Reading files from IODevice]]
+  - [[Using the ResourceLoader]]
 - **Getting Input**
   - [[Keyboard Input]]
   - [[Mouse Input]]
