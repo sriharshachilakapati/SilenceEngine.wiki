@@ -1,113 +1,72 @@
-For every game, there will be a life cycle, which starts at `init()` and ends at `dispose()` methods that you will override from the `Game` class. Let's get through an outline of all the stages in the life of the game. Here are they in order.
+Every game using SilenceEngine have four stages when viewed in a high level manner. The different stages are mentioned clearly in the following image.
 
-  1. **Native Loading**
-  2. **Pre-Initialization**
-  3. **Initialization**
-  4. **Game Loop**
-    - ***Update frame***
-    - ***Render frame***
-  5. **Disposing**
+![The Life Cycle](screenshots/life_cycle.png)
 
-These are the different stages in the life cycle of the game. Along with this, there are sub life cycles called as game states, which we will be covering later in the next wiki page.
+## Engine Initialization
 
-## 1. Native Loading:
+This is the first stage of the game. Once the platform's entry point is invoked the JVM and the program started, the platform specific runtime (part of the respective backend) will start the work. It will create the devices that you use in SilenceEngine, and assigns them to the references in the `SilenceEngine` class. Platform detection, if required, will also be done here. Once the dependencies are loaded, then the runtime starts the game.
 
-This is the first stage of the game in the engine. The natives (the dll, dylib and so files) required by LWJGL are unpacked from the classpath JAR into a temporary directory and loads them into the JVM. This occurs first when SilenceEngine is started. If you are not using the `SilenceEngine` and `Game` classes, you can tell the NativesLoader to run manually.
+## Game Initialization
 
-```java
-NativesLoader.loadLWJGL();
-```
+The second stage of the game is its initialization. This is where you load the resources that you need for your game. All the textures, sounds, levels, fonts, what not, anything that your game uses will be initialized here. The display window is created before hand. Once this is done, you will enter into the next stage.
 
-Of course, you should be careful not to call any LWJGL methods before this step as that will result in an `UnsatisfiedLinkError` being thrown by the JVM as it will not find from where to find the called native functions. This native loading is covered extensively in the wiki page [[Using NativesLoader]] in the **Going more low-level** section in the contents.
+## The Game Loop
 
-## 2. Pre-Initialization:
+The game loop is the stage which happens while the user is playing the game. It constantly updates the world, checks for window resize events, resizes the viewport and renders to the screen. The input polling and ticking of timers is handled automatically.
 
-This is the second stage of the game in the engine. This stage is run just after loading the essential LWJGL natives of the running platform are loaded. This stage is intended to allow you to load other natives that you might be using for other libraries. Remember not to place any OpenGL/OpenAL/OpenCL code here, as the contexts are not yet created.
+## Termination of Game
 
-```java
-@Override
-public void preInit()
+Once the user decides to close the game, the game loop ends, and the dispose routine is called. This is where you write your clean up code and dispose any resources.
+
+## Game code skeleton
+
+These events reach the game via the methods that you override from the `Game` class. The following shows the code example of all the methods.
+
+~~~java
+public class MyGame extends Game
 {
-    switch (SilenceEngine.getPlatform())
+    @Override
+    public void init()
     {
-        case WINDOWS_32:
-        case WINDOWS_64:
-            NativesLoader.loadLibrary("natives/myNativeA.dll");
-            break;
+        // Initialization of the game is done here
+    }
 
-        case LINUX_32:
-        case LINUX_64:
-            NativesLoader.loadLibrary("natives/myNativeA.so");
-            break;
+    @Override
+    public void update(float deltaTime)
+    {
+        // Update the game, check for input etc.,
+    }
 
-        case MACOSX:
-            NativesLoader.loadLibrary("natives/myNativeA.dylib");
-            break;
+    @Override
+    public void resized()
+    {
+        // Handle the game display resized event here
+    }
+
+    @Override
+    public void render(float deltaTime)
+    {
+        // Render the game to the screen here
+    }
+
+    @Override
+    public void dispose()
+    {
+        // This is the place to keep all the cleanup code.
     }
 }
-```
+~~~
 
-This is how you can use the pre initialization stage to load your natives using the natives loader. How this works is covered extensively step in the [[Using NativesLoader]] wiki page. Most of the time, you do not need to use this step because you won't be dealing with natives for most libraries.
+## Development mode
 
-## 3. Initialization:
+A game in SilenceEngine is in development mode by default, which means additional checks will be performed on the data that you pass to the GPU or the sound card. Once you are sure that there are no bugs in these areas, you can disable these checks which will give you a performance boost just before release.
 
-This is the third stage of the game in the engine, and is called before entering the game loop and after the creation of OpenAL and OpenGL contexts and the `Display` window. This is used to load the resources that your game uses. You can either use the ResourceLoader or load the resources manually here.
-
-```java
-@Override
-public void init()
-{
-    texture = Texture.fromFilePath(FilePath.getResource("resources/texture.png"));
-    model = Model.load(FilePath.getResource("resources/player.obj"));
-
-    // And so on...
+~~~java
+static {
+    Game.DEVELOPMENT = false;
 }
-```
+~~~
 
-You can also handle the Display here, so if you want your game to launch in fullscreen mode, you have to call `Display.setFullscreen(true)` here in this method.
+Just place that block in your game class and this will disable these tests. This will disable checking for GL and AL errors on each and every native call, and increases performance.
 
-## 4. Game Loop:
-
-The fourth stage of the game is the game loop, which makes your game different from a standard application and runs it. You can override the game loop by override the `start` method of the Game class if you want, but the default loop is an Interpolated Fixed Timestep game loop that plays catchup by skipping frames automatically when the machine running the game is slow.
-
-### 4.1. Update frame:
-
-This is where you have to place your game logic. You use this to gather input, change the game states, change the positions of the entities, update the animations, etc.,
-
-```java
-@Override
-public void update(float delta)
-{
-    // Update the game here
-}
-```
-
-The delta here is the amount of time it took for the last update in the default time unit (seconds).
-
-### 4.2. Render frame:
-
-This is where you have to render your game to the screen, and nothing else. You do it by overriding the `render` method of the game class like this.
-
-```java
-@Override
-public void render(float delta, Batcher batcher)
-{
-    // Render your game to the screen here
-}
-```
-
-The parameter `delta` here is different from the `delta` of in the update frame stage. Here, it is the interpolation that explains how much the game is lagging, where a value of **1** means we are lagging by one frame, and **0** means there is no lag. Useful if you want to do interpolated rendering, but usually it is ignored.
-
-## 5. Disposing:
-
-This is the last stage in the life cycle of the game. Here, any resources that your game uses are meant to be disposed. That is done by overriding the `dispose` method of the game class.
-
-```java
-@Override
-public void dispose()
-{
-    // Dispose all the resources here
-}
-```
-
-Almost every object that deal with resources, say like textures, sounds, any OpenGL objects, any OpenAL objects, or any objects that depend on OpenGL or OpenAL require disposing, just call `dispose` on those objects.
+You can now jump into your game, or continue reading [[Separating Game States]] page.
