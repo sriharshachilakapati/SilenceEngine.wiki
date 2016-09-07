@@ -41,9 +41,13 @@ The above code allows the 2D entities to follow the mouse at the speed of 240 wo
 // Mouse look!
 if (Keyboard.isKeyDown(Keyboard.KEY_SPACE))
 {
+    SilenceEngine.display.setGrabMouse(true);
+
     camera.rotateX(Mouse.dy * speed);
     camera.rotateY(Mouse.dx * speed);
 }
+else
+    SilenceEngine.display.setGrabMouse(false);
 ~~~
 
 This snippet is used to add mouse look feature while pressing the SPACE key, which allows to look in any direction by simply moving the mouse in that direction. Just beware that these delta movement functions when called in a row just return zero.
@@ -65,3 +69,19 @@ else if (scroll > 0)
 ~~~
 
 You might wonder why there is `deltaScrollX` when there is only vertical scroll wheel. It is used for trackpads, where you can send scroll events by swiping with two fingers. This is all what the Mouse input offers in SilenceEngine.
+
+## Event based mouse input
+
+Mouse button events will be available via callbacks too, and you need to add a `IMouseEventHandler` to the input device.
+
+~~~java
+private void onMouseButton(int button, boolean down, float x, float y)
+{
+    // Do whatever you want when the event happens
+}
+
+// Add the event handler to the device
+SilenceEngine.input.addMouseEventHandler(this::onMouseButton);
+~~~
+
+Of course you will have to rely on the fields in the Mouse class for scroll input and delta movement. The event handlers are here due to request, but we recommend to use polled input.
