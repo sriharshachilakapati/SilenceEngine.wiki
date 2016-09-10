@@ -2,7 +2,7 @@ The mouse is also a primary source of input for any desktop game. Though mostly 
 
 ## Mouse button states
 
-It is important to understand the different states a key can be in, and the Mouse class supports input in three different states &mdash; _down (pressed)_, _up (released)_ and _tapped (first press)_. The difference between them is actually very small.
+It is important to understand the different states a button can be in, and the Mouse class supports input in three different states &mdash; _down (pressed)_, _up (released)_ and _tapped (first press)_. The difference between them is actually very small.
 
 _Down_ refers to when the button is down. It can be that you pressed and held the button down, or you just tapped it for a shorter amount of time.
 
