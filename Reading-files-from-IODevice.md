@@ -1,7 +1,3 @@
-As of SilenceEngine version 1.0.1, there is only support for reading files, writing is still unsupported. To do that, SilenceEngine provides an interface `IODevice` and the implementation accessible at `SilenceEngine.io` object.
-
-## The Reader objects
-
 Due to cross platform limitations (I'm looking at you GWT), we do not use the Java's built-in `java.io.Reader` class. Instead, SilenceEngine provides custom readers using the `IODevice` which you can get like this.
 
 ~~~java

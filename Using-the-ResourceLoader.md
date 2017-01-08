@@ -103,4 +103,4 @@ if (!loader.isDone())
 
 Usually it is recommended that you create a game state for the game loading process. Once done, store the resources in an object, and pass it to the new game state. This completes the resource loading process and the basics section.
 
-Continue with coding your game, or read about getting input starting at [[Keyboard Input]], [[Mouse Input]], [[Touch input]] and [[Controller Input]] in the next section of the wiki.
+Continue with coding your game, or read about [[Writing to files from IODevice]] in the next section of the wiki.

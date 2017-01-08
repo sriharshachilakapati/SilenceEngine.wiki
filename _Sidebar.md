@@ -12,6 +12,7 @@
   - [[Separating Game states]]
   - [[Reading files from IODevice]]
   - [[Using the ResourceLoader]]
+  - [[Writing to files from IODevice]]
 - **Getting Input**
   - [[Keyboard Input]]
   - [[Mouse Input]]
